@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppHeader } from "@/components/AppHeader";
+import { PageWrapper } from "@/components/PageWrapper";
 import { ColorSet } from "@/constants/colors";
 import { useApp } from "@/context/AppContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -127,7 +128,7 @@ export default function DutyScreen() {
   const doneCount = assignments.filter((a) => a.isDone).length;
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <PageWrapper style={[styles.container, { backgroundColor: colors.background }]}>
       <AppHeader title="Navbatchilik" />
 
       <View style={styles.tabsWrap}>
@@ -203,7 +204,7 @@ export default function DutyScreen() {
           />
         ))}
       </ScrollView>
-    </View>
+    </PageWrapper>
   );
 }
 

@@ -69,35 +69,30 @@ export default function CommunicationScreen() {
   const { colors, isDark } = useTheme();
   const [type, setType] = useState<MessageType>("announcement");
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const isWeb = Platform.OS === "web";
   const bottomPad = isWeb ? 34 : insets.bottom;
 
   const handleSend = () => {
     if (!message.trim()) return;
-    Keyboard.dismiss();
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
     setSending(true);
+    Keyboard.dismiss();
+
     setTimeout(() => {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setSending(false);
-      setSent(true);
-    }, 1000);
+      setShowSuccess(true);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    }, 1500);
   };
 
-  const handleReset = () => {
+  const resetForm = () => {
     setMessage("");
-    setSent(false);
+    setShowSuccess(false);
   };
 
-  if (sent) {
-    return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
-        <AppHeader title="Aloqa" />
-        <SuccessOverlay onReset={handleReset} colors={colors} />
-      </View>
-    );
+  if (showSuccess) {
+    return <SuccessOverlay onReset={resetForm} colors={colors} />;
   }
 
   return (
@@ -176,7 +171,7 @@ export default function CommunicationScreen() {
                   {
                     backgroundColor:
                       type === "notification"
-                        ? colors.isDark
+                        ? isDark
                           ? "#2D1B69"
                           : "#EDE9FE"
                         : colors.borderLight,
@@ -281,7 +276,7 @@ export default function CommunicationScreen() {
           )}
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </PageWrapper>
   );
 }
 
@@ -428,7 +423,7 @@ const styles = StyleSheet.create({
 });
 
 declare module "@/constants/colors" {
-  interface ColorSet {
+  export interface ColorSet {
     isDark?: boolean;
   }
 }
